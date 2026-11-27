@@ -1,0 +1,28 @@
+{
+  "name": "blyx-undo-cursor",
+  "displayName": "Undo Cursor for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Bound undo traversal by the number of applied edits and clear history at a committed savepoint.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/undo_cursor.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-undo-cursor.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

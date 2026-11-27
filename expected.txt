@@ -1,0 +1,7 @@
+load_history
+reject
+push_edit
+push_edit
+pop_edit
+reset_history
+close_clean

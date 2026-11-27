@@ -1,0 +1,16 @@
+load_history
+reject
+push_edit
+push_edit
+pop_edit
+reset_history
+close_clean
+0
+reject
+0
+close_clean
+true
+true
+true
+true
+true

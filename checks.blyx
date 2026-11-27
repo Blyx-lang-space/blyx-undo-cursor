@@ -1,0 +1,41 @@
+use std::cli;
+use vendor::undo_cursor::undo_cursor;
+
+fn main() {
+    let mut state = undo_cursor_start();
+    state = undo_cursor_step(state, "open", 0.0);
+    println!(undo_cursor_command(state));
+    state = undo_cursor_step(state, "undo", 0.0);
+    println!(undo_cursor_command(state));
+    state = undo_cursor_step(state, "apply", 0.0);
+    println!(undo_cursor_command(state));
+    state = undo_cursor_step(state, "apply", 0.0);
+    println!(undo_cursor_command(state));
+    state = undo_cursor_step(state, "undo", 0.0);
+    println!(undo_cursor_command(state));
+    state = undo_cursor_step(state, "save", 0.0);
+    println!(undo_cursor_command(state));
+    state = undo_cursor_step(state, "close", 0.0);
+    println!(undo_cursor_command(state));
+    println!(len(undo_cursor_step([], "bad", 0.0)));
+    println!(undo_cursor_command(undo_cursor_step(undo_cursor_start(), "unrecognized", 0.0)));
+    println!(len(undo_cursor_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "open");
+    events = args_push(events, "apply");
+    events = args_push(events, "apply");
+    events = args_push(events, "undo");
+    events = args_push(events, "save");
+    events = args_push(events, "close");
+    println!(undo_cursor_command(undo_cursor_replay(events, [0, 0, 0, 0, 0, 0])));
+    let branch_0 = undo_cursor_step([0, 0, 0], "open", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && undo_cursor_command(branch_0) == "load_history");
+    let branch_1 = undo_cursor_step([1, 0, 0], "apply", 0.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && undo_cursor_command(branch_1) == "push_edit");
+    let branch_2 = undo_cursor_step([1, 1, 0], "undo", 0.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && undo_cursor_command(branch_2) == "pop_edit");
+    let branch_3 = undo_cursor_step([1, 0, 0], "save", 0.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && undo_cursor_command(branch_3) == "reset_history");
+    let branch_4 = undo_cursor_step([1, 0, 0], "close", 0.0);
+    println!(at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && undo_cursor_command(branch_4) == "close_clean");
+}

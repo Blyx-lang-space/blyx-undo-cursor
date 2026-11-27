@@ -1,0 +1,27 @@
+{
+  "undo_cursor_start": {
+    "prefix": "undo_cursor_start",
+    "body": "undo_cursor_start()",
+    "description": "Undo Cursor \u00b7 Bound undo traversal by the number of applied edits and clear history at a committed savepoint."
+  },
+  "undo_cursor_step": {
+    "prefix": "undo_cursor_step",
+    "body": "undo_cursor_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Undo Cursor \u00b7 Bound undo traversal by the number of applied edits and clear history at a committed savepoint."
+  },
+  "undo_cursor_command": {
+    "prefix": "undo_cursor_command",
+    "body": "undo_cursor_command(${1:snapshot})",
+    "description": "Undo Cursor \u00b7 Bound undo traversal by the number of applied edits and clear history at a committed savepoint."
+  },
+  "undo_cursor_replay": {
+    "prefix": "undo_cursor_replay",
+    "body": "undo_cursor_replay(${1:events}, ${2:values})",
+    "description": "Undo Cursor \u00b7 Bound undo traversal by the number of applied edits and clear history at a committed savepoint."
+  },
+  "Import undo_cursor": {
+    "prefix": "use_undo_cursor",
+    "body": "use vendor::undo_cursor::undo_cursor;",
+    "description": "Import the installed Undo Cursor module"
+  }
+}
