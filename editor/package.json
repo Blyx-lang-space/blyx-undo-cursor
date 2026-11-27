@@ -2,7 +2,7 @@
   "name": "blyx-undo-cursor",
   "displayName": "Undo Cursor for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Bound undo traversal by the number of applied edits and clear history at a committed savepoint.",
   "license": "MIT",
   "engines": {

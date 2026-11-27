@@ -2,7 +2,9 @@
 
 Bound undo traversal by the number of applied edits and clear history at a committed savepoint.
 
-Interactive software, games and device clients · framework · 0.1.1
+Interactive software, games and device clients · framework · 0.1.2
+
+Framework bird: Black swan.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- open 0 apply 0 apply 0 undo 0 save 0 close 0
 ## Try the published project
 
 ```sh
-nest demo undo_cursor@0.1.1
+nest demo undo_cursor@0.1.2
 blyxc native-run undo_cursor-demo/main.blyx
 ```
 
-Install with `nest add undo_cursor@0.1.1` and import `vendor::undo_cursor::undo_cursor`.
+Install with `nest add undo_cursor@0.1.2` and import `vendor::undo_cursor::undo_cursor`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
