@@ -1,0 +1,64 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use undo_cursor;
+
+pub fn undo_cursor_verify_install() -> i64 {
+    let mut state = undo_cursor_start();
+    state = undo_cursor_step(state, "open", 0.0);
+    if (undo_cursor_command(state)) != "load_history" { return 1; }
+    state = undo_cursor_step(state, "undo", 0.0);
+    if (undo_cursor_command(state)) != "reject" { return 2; }
+    state = undo_cursor_step(state, "apply", 0.0);
+    if (undo_cursor_command(state)) != "push_edit" { return 3; }
+    state = undo_cursor_step(state, "apply", 0.0);
+    if (undo_cursor_command(state)) != "push_edit" { return 4; }
+    state = undo_cursor_step(state, "undo", 0.0);
+    if (undo_cursor_command(state)) != "pop_edit" { return 5; }
+    state = undo_cursor_step(state, "save", 0.0);
+    if (undo_cursor_command(state)) != "reset_history" { return 6; }
+    state = undo_cursor_step(state, "close", 0.0);
+    if (undo_cursor_command(state)) != "close_clean" { return 7; }
+    if (len(undo_cursor_step([], "bad", 0.0))) != 0 { return 8; }
+    if (undo_cursor_command(undo_cursor_step(undo_cursor_start(), "unrecognized", 0.0))) != "reject" { return 9; }
+    if (len(undo_cursor_replay(args_new(), [1]))) != 0 { return 10; }
+    let mut events = args_new();
+    events = args_push(events, "open");
+    events = args_push(events, "apply");
+    events = args_push(events, "apply");
+    events = args_push(events, "undo");
+    events = args_push(events, "save");
+    events = args_push(events, "close");
+    if (undo_cursor_command(undo_cursor_replay(events, [0, 0, 0, 0, 0, 0]))) != "close_clean" { return 11; }
+    let branch_0 = undo_cursor_step([0, 0, 0], "open", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && undo_cursor_command(branch_0) == "load_history") != true { return 12; }
+    let branch_1 = undo_cursor_step([1, 0, 0], "apply", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && undo_cursor_command(branch_1) == "push_edit") != true { return 13; }
+    let branch_2 = undo_cursor_step([1, 1, 0], "undo", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && undo_cursor_command(branch_2) == "pop_edit") != true { return 14; }
+    let branch_3 = undo_cursor_step([1, 0, 0], "save", 0.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && undo_cursor_command(branch_3) == "reset_history") != true { return 15; }
+    let branch_4 = undo_cursor_step([1, 0, 0], "close", 0.0);
+    if (at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && undo_cursor_command(branch_4) == "close_clean") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn undo_cursor_check_name(code: i64) -> str {
+    if code == 1 { return "open 0.0: load_history"; }
+    if code == 2 { return "undo 0.0: reject"; }
+    if code == 3 { return "apply 0.0: push_edit"; }
+    if code == 4 { return "apply 0.0: push_edit"; }
+    if code == 5 { return "undo 0.0: pop_edit"; }
+    if code == 6 { return "save 0.0: reset_history"; }
+    if code == 7 { return "close 0.0: close_clean"; }
+    if code == 8 { return "len(undo_cursor_step([], \"bad\", 0.0))"; }
+    if code == 9 { return "undo_cursor_command(undo_cursor_step(undo_cursor_start(), \"unrecognized\", 0.0))"; }
+    if code == 10 { return "len(undo_cursor_replay(args_new(), [1]))"; }
+    if code == 11 { return "undo_cursor_command(undo_cursor_replay(events, [0, 0, 0, 0, 0, 0]))"; }
+    if code == 12 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && undo_cursor_command(branch_0) == \"load_history\""; }
+    if code == 13 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && undo_cursor_command(branch_1) == \"push_edit\""; }
+    if code == 14 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && undo_cursor_command(branch_2) == \"pop_edit\""; }
+    if code == 15 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && undo_cursor_command(branch_3) == \"reset_history\""; }
+    if code == 16 { return "at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && undo_cursor_command(branch_4) == \"close_clean\""; }
+    ""
+}
